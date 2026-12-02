@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Folders</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>My Folders</h1>
+
+    <h2>Create a Folder</h2>
+
+    <form action="/folders/create" method="POST">
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter folder name"
+        required
+      >
+      <button type="submit">Create Folder</button>
+    </form>
+
+    <h2>Your Folders</h2>
+
+    <% if (folders.length === 0) { %>
+      <p>No folders created yet.</p>
+    <% } else { %>
+      <% folders.forEach(folder => { %>
+        <div class="file-item">
+          <h3>📁 <%= folder.name %></h3>
+          <p>Files: <%= folder._count.files %></p>
+
+          <form action="/folders/<%= folder.id %>/delete" method="POST">
+            <button type="submit">Delete Folder</button>
+          </form>
+        </div>
+        <hr>
+      <% }) %>
+    <% } %>
+
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+  </main>
+</body>
+</html>

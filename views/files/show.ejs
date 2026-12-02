@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Details</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>File Details</h1>
+
+    <div class="file-item">
+      <h2><%= file.originalName %></h2>
+
+      <p><strong>File type:</strong> <%= file.mimeType %></p>
+
+      <p><strong>File size:</strong>
+        <%= (file.size / 1024).toFixed(2) %> KB
+      </p>
+
+      <p><strong>Uploaded:</strong>
+        <%= file.uploadedAt.toLocaleString() %>
+      </p>
+
+      <p><strong>Folder:</strong>
+        <%= file.folder ? file.folder.name : "No folder" %>
+      </p>
+
+      <a href="/files/<%= file.id %>/download">Download File</a>
+    </div>
+
+    <p><a href="/files">Back to My Files</a></p>
+  </main>
+</body>
+</html>

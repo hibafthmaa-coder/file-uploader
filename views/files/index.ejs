@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Files</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>My Files</h1>
+
+    <h2>Upload a File</h2>
+
+    <form action="/files/upload" method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+
+      <label for="folderId">Choose a folder (optional):</label>
+
+      <select name="folderId" id="folderId">
+        <option value="">No folder</option>
+
+        <% folders.forEach(folder => { %>
+          <option value="<%= folder.id %>">
+            <%= folder.name %>
+          </option>
+        <% }) %>
+      </select>
+
+      <button type="submit">Upload</button>
+    </form>
+
+    <h2>Your Uploaded Files</h2>
+
+    <% if (files.length === 0) { %>
+      <p>No files uploaded yet.</p>
+    <% } else { %>
+      <% files.forEach(file => { %>
+        <div class="file-item">
+          <h3><%= file.originalName %></h3>
+
+          <p>Size: <%= (file.size / 1024).toFixed(2) %> KB</p>
+
+          <p>Uploaded: <%= file.uploadedAt.toLocaleString() %></p>
+
+          <p>
+            Folder:
+            <%= file.folder ? file.folder.name : "No folder" %>
+          </p>
+          <a href="/files/<%= file.id %>">View Details</a><br>
+          <a href="/files/<%= file.id %>/download">Download</a>
+
+          <form action="/files/<%= file.id %>/delete" method="POST">
+            <button type="submit">Delete</button>
+          </form>
+        </div>
+        <hr>
+      <% }) %>
+    <% } %>
+
+    <p><a href="/folders">My Folders</a></p>
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+  </main>
+</body>
+</html>
